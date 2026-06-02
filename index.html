@@ -1,266 +1,99 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Dirección IP</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    <style>
-
-        :root{
-            --cr-azul: #003b73;
-            --cr-celeste: #0ea5e9;
-            --cr-gris: #f4f7fb;
-            --cr-texto: #1f2937;
-            --cr-blanco: #ffffff;
-        }
-
-        body{
-            background: linear-gradient(135deg, #eef5ff, #f4f7fb);
-            font-family: Arial, Helvetica, sans-serif;
-            color: var(--cr-texto);
-            min-height: 100vh;
-        }
-
-        .main-container{
-            padding-top: 40px;
-            padding-bottom: 40px;
-        }
-
-        .logo-title{
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .logo-title h1{
-            font-size: 2.2rem;
-            font-weight: bold;
-            color: var(--cr-azul);
-            margin-top: 15px;
-        }
-
-        .logo-title p{
-            color: #64748b;
-        }
-
-        .ip-card{
-            background: var(--cr-blanco);
-            border-radius: 20px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-            overflow: hidden;
-            border: 1px solid #dbe7f5;
-            height: 100%;
-        }
-
-        .card-header-custom{
-            background: linear-gradient(135deg, var(--cr-azul), var(--cr-celeste));
-            color: white;
-            padding: 18px;
-            font-size: 1.1rem;
-            font-weight: bold;
-        }
-
-        .card-body{
-            padding: 25px;
-        }
-
-        .ip-number{
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--cr-azul);
-            word-break: break-word;
-            margin-bottom: 20px;
-        }
-
-        .info-item{
-            background: #f8fbff;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 12px;
-            border: 1px solid #e4eef9;
-        }
-
-        .info-item small{
-            color: #64748b;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .loading{
-            color: #94a3b8;
-        }
-
-        .footer{
-            text-align: center;
-            margin-top: 30px;
-            color: #64748b;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px){
-
-            .ip-number{
-                font-size: 1.2rem;
-            }
-
-            .logo-title h1{
-                font-size: 1.7rem;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Dirección IP Carrasco y Reyes</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+body{background:#eef5ff}
+.hero{background:linear-gradient(135deg,#003b73,#0ea5e9);color:#fff;padding:30px;border-radius:20px}
+.cardx{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.08);height:100%}
+#map{height:380px;border-radius:12px}
+.info-label{font-weight:600;color:#64748b}
+</style>
 </head>
 <body>
-
-<div class="container main-container">
-
-    <div class="logo-title">
-        <h1>
-            <i class="bi bi-globe2"></i>
-            Información de Red
-        </h1>
-        <p>Consulta tu dirección IP versión 4 y versión 6</p>
-    </div>
-
-    <div class="row g-4">
-
-        <!-- IPv4 -->
-        <div class="col-md-6">
-            <div class="ip-card">
-
-                <div class="card-header-custom">
-                    <i class="bi bi-router"></i>
-                    Dirección IPv4
-                </div>
-
-                <div class="card-body">
-
-                    <div id="ipv4" class="ip-number loading">
-                        Cargando...
-                    </div>
-
-                    <div class="info-item">
-                        <small>País</small>
-                        <div id="country4">Cargando...</div>
-                    </div>
-
-                    <div class="info-item">
-                        <small>Ciudad</small>
-                        <div id="city4">Cargando...</div>
-                    </div>
-
-                    <div class="info-item">
-                        <small>Proveedor</small>
-                        <div id="isp4">Cargando...</div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- IPv6 -->
-        <div class="col-md-6">
-            <div class="ip-card">
-
-                <div class="card-header-custom">
-                    <i class="bi bi-hdd-network"></i>
-                    Dirección IPv6
-                </div>
-
-                <div class="card-body">
-
-                    <div id="ipv6" class="ip-number loading">
-                        Cargando...
-                    </div>
-
-                    <div class="info-item">
-                        <small>País</small>
-                        <div id="country6">Cargando...</div>
-                    </div>
-
-                    <div class="info-item">
-                        <small>Ciudad</small>
-                        <div id="city6">Cargando...</div>
-                    </div>
-
-                    <div class="info-item">
-                        <small>Proveedor</small>
-                        <div id="isp6">Cargando...</div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="footer">
-        Carrasco y Reyes Servicios Informáticos Limitada.
-    </div>
-
+<div class="container py-4">
+<div class="hero mb-4">
+<h1><i class="bi bi-globe-americas"></i> Información de Red</h1>
+<p class="mb-0">Información pública de conectividad, red y geolocalización.</p>
 </div>
 
+<div class="row g-3">
+<div class="col-lg-6"><div class="cardx"><h4><i class="bi bi-router"></i> Red Pública</h4><div id="network"></div></div></div>
+<div class="col-lg-6"><div class="cardx"><h4><i class="bi bi-pc-display"></i> Dispositivo</h4><div id="device"></div></div></div>
+<div class="col-lg-6"><div class="cardx"><h4><i class="bi bi-geo-alt-fill"></i> Geolocalización</h4><div id="geo"></div></div></div>
+<div class="col-lg-6"><div class="cardx"><h4><i class="bi bi-speedometer2"></i> Diagnóstico</h4><div id="diag"></div></div></div>
+<div class="col-12"><div class="cardx"><h4><i class="bi bi-map"></i> Ubicación Aproximada</h4><div id="map"></div></div></div>
+</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+function getOS(){
+ const ua=navigator.userAgent;
+ if(ua.includes("Mac OS X")) return "macOS";
+ if(ua.includes("Windows")) return "Windows";
+ if(ua.includes("Android")) return "Android";
+ if(ua.includes("iPhone")||ua.includes("iPad")) return "iOS";
+ if(ua.includes("Linux")) return "Linux";
+ return "Desconocido";
+}
+function getBrowser(){
+ const ua=navigator.userAgent;
+ if(ua.includes("Edg")) return "Microsoft Edge";
+ if(ua.includes("Chrome")&&!ua.includes("Edg")) return "Google Chrome";
+ if(ua.includes("Firefox")) return "Mozilla Firefox";
+ if(ua.includes("Safari")&&!ua.includes("Chrome")) return "Safari";
+ return "Desconocido";
+}
 
-    async function cargarIPv4() {
+async function loadData(){
+ const start=performance.now();
+ const geo=await fetch("https://ipapi.co/json/").then(r=>r.json());
+ const latency=Math.round(performance.now()-start);
 
-        try {
+ let ipv4="No disponible", ipv6="No disponible";
+ try{
+   const r4=await fetch("https://api.ipify.org?format=json").then(r=>r.json());
+   ipv4=r4.ip;
+ }catch(e){}
+ try{
+   const r6=await fetch("https://api64.ipify.org?format=json").then(r=>r.json());
+   if(r6.ip!==ipv4) ipv6=r6.ip;
+ }catch(e){}
 
-            const response = await fetch("https://api.ipify.org?format=json");
-            const data = await response.json();
+ document.getElementById("network").innerHTML=`
+ <div><span class='info-label'>IPv4:</span> ${ipv4}</div>
+ <div><span class='info-label'>IPv6:</span> ${ipv6}</div>
+ <div><span class='info-label'>ASN:</span> ${geo.asn||'-'}</div>
+ <div><span class='info-label'>ISP:</span> ${geo.org||'-'}</div>`;
 
-            document.getElementById("ipv4").innerText = data.ip;
+ document.getElementById("device").innerHTML=`
+ <div><span class='info-label'>Sistema Operativo:</span> ${getOS()}</div>
+ <div><span class='info-label'>Navegador:</span> ${getBrowser()}</div>
+ <div><span class='info-label'>Idioma:</span> ${navigator.language}</div>
+ <div><span class='info-label'>CPU:</span> ${navigator.hardwareConcurrency||'N/D'} núcleos</div>
+ <div><span class='info-label'>RAM:</span> ${navigator.deviceMemory||'N/D'} GB (estimada)</div>
+ <div><span class='info-label'>Resolución:</span> ${screen.width}x${screen.height}</div>`;
 
-            const geo = await fetch("https://ipapi.co/" + data.ip + "/json/");
-            const geoData = await geo.json();
+ document.getElementById("geo").innerHTML=`
+ <div><span class='info-label'>País:</span> ${geo.country_name}</div>
+ <div><span class='info-label'>Región:</span> ${geo.region}</div>
+ <div><span class='info-label'>Ciudad:</span> ${geo.city}</div>
+ <div><span class='info-label'>Zona Horaria:</span> ${geo.timezone}</div>`;
 
-            document.getElementById("country4").innerText = geoData.country_name || "No disponible";
-            document.getElementById("city4").innerText = geoData.city || "No disponible";
-            document.getElementById("isp4").innerText = geoData.org || "No disponible";
+ document.getElementById("diag").innerHTML=`
+ <div><span class='info-label'>HTTPS:</span> ${location.protocol==='https:'?'Sí':'No'}</div>
+ <div><span class='info-label'>Latencia:</span> ${latency} ms</div>`;
 
-        } catch (error) {
-
-            document.getElementById("ipv4").innerText = "No disponible";
-
-        }
-
-    }
-
-    async function cargarIPv6() {
-
-        try {
-
-            const response = await fetch("https://api64.ipify.org?format=json");
-            const data = await response.json();
-
-            document.getElementById("ipv6").innerText = data.ip;
-
-            const geo = await fetch("https://ipapi.co/" + data.ip + "/json/");
-            const geoData = await geo.json();
-
-            document.getElementById("country6").innerText = geoData.country_name || "No disponible";
-            document.getElementById("city6").innerText = geoData.city || "No disponible";
-            document.getElementById("isp6").innerText = geoData.org || "No disponible";
-
-        } catch (error) {
-
-            document.getElementById("ipv6").innerText = "IPv6 no disponible";
-
-        }
-
-    }
-
-    cargarIPv4();
-    cargarIPv6();
-
+ const map=L.map('map').setView([geo.latitude,geo.longitude],10);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+ L.marker([geo.latitude,geo.longitude]).addTo(map);
+}
+loadData();
 </script>
-
-</body>
-</html>
+</body></html>
